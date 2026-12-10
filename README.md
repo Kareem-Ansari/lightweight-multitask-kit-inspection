@@ -101,6 +101,6 @@ the kits, must be requested from the company that supplied them.
 
 ## Citation
 
-A. K. Ansari, "Hyperparameter and Compression Optimization to Find Lightweight Multi-Task Models
+Abdul Kareem Ansari, "Hyperparameter and Compression Optimization to Find Lightweight Multi-Task Models
 with a Classical Computer Vision Front End for Edge AI Defect Detection in Industrial Kit
 Assemblies," M.S. thesis, Lawrence Technological University, Southfield, MI, USA, 2026.
