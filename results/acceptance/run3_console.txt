@@ -1,0 +1,775 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+====================================================================
+UAT RUNNER
+  case list   uat_cases_run3.csv   sha 9ea94972c326f2aa
+  cases       43 total, 0 already accepted
+  run         3   session 1   operator author
+  results     uat_results_run3.csv
+  frames      frames_run3/
+====================================================================
+
+loading models...
+  CFG-1  kit_mt_dyn.tflite             115,684 params  batch 26
+  CFG-2  best_dyn.tflite                57,350 params  batch 26
+  CFG-3  bayesian_28k_dyn.tflite        28,815 params  batch 26
+  CFG-4  small_dyn.tflite               15,515 params  batch 26
+
+### SESSION CONTROL CASE ###
+    Nominal kit. If this fails, stop: conditions have changed.
+
+--------------------------------------------------------------------
+  CASE CONTROL   stratum N   order 11   attempt 1
+  REMOVE   -
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   1.0000   188.5  -
+  CFG-2   GOOD       PASS              0   1.0000   260.6  -
+  CFG-3   GOOD       PASS              0   1.0000    91.3  -
+  CFG-4   GOOD       PASS              0   1.0000    91.2  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  1 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C009   stratum M   order 1   attempt 1
+  REMOVE   p16
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   182.7  p16:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   259.3  p16:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.2  p16:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    89.8  p16:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  2 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C013   stratum M   order 2   attempt 1
+  REMOVE   p13
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   182.7  p13:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   260.0  p13:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.0  p13:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    89.9  p13:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  3 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C043   stratum U   order 3   attempt 1
+  REMOVE   -
+  INVERT   -
+  SCENE    p6 seated ambiguously: half-seated, offset across the slot edge, or a foreign object
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   0.9974   183.5  -
+  CFG-2   GOOD       PASS              0   1.0000   260.8  -
+  CFG-3   GOOD       PASS              0   1.0000    89.7  -
+  CFG-4   GOOD       PASS              0   1.0000    90.3  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  4 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C019   stratum D3   order 4   attempt 1
+  REMOVE   p4 p6 p15
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   181.0  p15:EMPTY, p4:EMPTY, p6:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   260.3  p15:EMPTY, p4:EMPTY, p6:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.3  p15:EMPTY, p4:EMPTY, p6:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.4  p15:EMPTY, p4:EMPTY, p6:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  5 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C029   stratum O1   order 5   attempt 1
+  REMOVE   -
+  INVERT   p2
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   185.7  p2:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   1.0000   260.0  p2:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    90.1  p2:UPSIDE_DOWN
+  CFG-4   GOOD       FAIL - WRONG      1   0.0513    89.4  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  6 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C030   stratum O2   order 6   attempt 1
+  REMOVE   -
+  INVERT   p4 p6
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   182.9  p4:UPSIDE_DOWN, p6:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   1.0000   259.6  p4:UPSIDE_DOWN, p6:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    91.2  p4:UPSIDE_DOWN, p6:UPSIDE_DOWN
+  CFG-4   BAD        PASS              0   0.9931    89.3  p4:UPSIDE_DOWN, p6:UPSIDE_DOWN
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  7 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C004   stratum M   order 7   attempt 1
+  REMOVE   p24
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   178.3  p24:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   260.3  p24:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.5  p24:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.9  p24:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  8 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C033   stratum C   order 8   attempt 1
+  REMOVE   p4 p19 p20
+  INVERT   p1
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   184.1  p1:UPSIDE_DOWN, p19:EMPTY, p20:EMPTY, 
+  CFG-2   BAD        PASS              0   1.0000   263.0  p1:UPSIDE_DOWN, p19:EMPTY, p20:EMPTY, 
+  CFG-3   BAD        PASS              0   1.0000    91.3  p1:UPSIDE_DOWN, p19:EMPTY, p20:EMPTY, 
+  CFG-4   BAD        PASS              0   0.9998    89.6  p1:UPSIDE_DOWN, p19:EMPTY, p20:EMPTY, 
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  9 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C005   stratum M   order 9   attempt 1
+  REMOVE   p21
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.1  p21:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.3  p21:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    91.2  p21:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.4  p21:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  10 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C023   stratum D5   order 10   attempt 1
+  REMOVE   p3 p12 p13 p15 p24
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   180.5  p12:EMPTY, p13:EMPTY, p15:EMPTY, p24:E
+  CFG-2   BAD        PASS              0   1.0000   260.5  p12:EMPTY, p13:EMPTY, p15:EMPTY, p24:E
+  CFG-3   BAD        PASS              0   1.0000    89.7  p12:EMPTY, p13:EMPTY, p15:EMPTY, p24:E
+  CFG-4   BAD        PASS              0   1.0000    90.0  p12:EMPTY, p13:EMPTY, p15:EMPTY, p24:E
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  11 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C001   stratum N   order 11   attempt 1
+  REMOVE   -
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   1.0000   178.5  -
+  CFG-2   GOOD       PASS              0   1.0000   260.5  -
+  CFG-3   GOOD       PASS              0   1.0000    90.7  -
+  CFG-4   GOOD       PASS              0   1.0000    89.6  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  12 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C003   stratum N   order 12   attempt 1
+  REMOVE   -
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   1.0000   183.5  -
+  CFG-2   GOOD       PASS              0   1.0000   264.3  -
+  CFG-3   GOOD       PASS              0   1.0000    90.4  -
+  CFG-4   GOOD       PASS              0   1.0000    92.1  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  13 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C012   stratum M   order 13   attempt 1
+  REMOVE   p8
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.5  p8:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   259.6  p8:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.1  p8:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.1  p8:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  14 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C016   stratum D2   order 14   attempt 1
+  REMOVE   p10 p22
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   180.3  p10:EMPTY, p22:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   259.6  p10:EMPTY, p22:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.0  p10:EMPTY, p22:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.0  p10:EMPTY, p22:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  15 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C031   stratum O2   order 15   attempt 1
+  REMOVE   -
+  INVERT   p1 p2 p3 p4 p5 p6
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   180.5  p1:UPSIDE_DOWN, p2:UPSIDE_DOWN, p3:UPS
+  CFG-2   BAD        PASS              0   0.9998   263.1  p1:UPSIDE_DOWN, p2:UPSIDE_DOWN, p3:UPS
+  CFG-3   BAD        PASS              0   1.0000    90.5  p1:UPSIDE_DOWN, p2:UPSIDE_DOWN, p3:UPS
+  CFG-4   BAD        PASS              0   0.9509    90.6  p1:UPSIDE_DOWN, p2:UPSIDE_DOWN, p3:UPS
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  16 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C002   stratum N   order 16   attempt 1
+  REMOVE   -
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   1.0000   182.5  -
+  CFG-2   GOOD       PASS              0   1.0000   259.5  -
+  CFG-3   GOOD       PASS              0   1.0000    90.5  -
+  CFG-4   GOOD       PASS              0   1.0000    91.1  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  17 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C015   stratum D2   order 17   attempt 1
+  REMOVE   p9 p14
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   181.9  p14:EMPTY, p9:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   259.7  p14:EMPTY, p9:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.6  p14:EMPTY, p9:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    89.8  p14:EMPTY, p9:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  18 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C011   stratum M   order 18   attempt 1
+  REMOVE   p1
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.7  p1:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.5  p1:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.6  p1:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.2  p1:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  19 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C028   stratum O1   order 19   attempt 1
+  REMOVE   -
+  INVERT   p4
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.1  p4:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   1.0000   263.1  p4:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    90.3  p4:UPSIDE_DOWN
+  CFG-4   BAD        PASS              0   1.0000    91.2  p4:UPSIDE_DOWN
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  20 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C018   stratum D2   order 20   attempt 1
+  REMOVE   p25 p26
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   180.1  p25:EMPTY, p26:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.1  p25:EMPTY, p26:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.5  p25:EMPTY, p26:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    89.4  p25:EMPTY, p26:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  21 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C026   stratum O1   order 21   attempt 1
+  REMOVE   -
+  INVERT   p5
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   186.7  p5:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   1.0000   261.1  p5:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    90.2  p5:UPSIDE_DOWN
+  CFG-4   BAD        PASS              0   1.0000    90.9  p5:UPSIDE_DOWN
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  22 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C037   stratum C   order 22   attempt 1
+  REMOVE   p8 p18 p23
+  INVERT   p2 p3
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   181.5  p18:EMPTY, p2:UPSIDE_DOWN, p23:EMPTY, 
+  CFG-2   BAD        PASS              0   1.0000   259.4  p18:EMPTY, p2:UPSIDE_DOWN, p23:EMPTY, 
+  CFG-3   BAD        PASS              0   1.0000    89.5  p18:EMPTY, p2:UPSIDE_DOWN, p23:EMPTY, 
+  CFG-4   BAD        PASS              0   1.0000    90.4  p18:EMPTY, p2:UPSIDE_DOWN, p23:EMPTY, 
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  23 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C021   stratum D3   order 23   attempt 1
+  REMOVE   p11 p22 p25
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   182.8  p11:EMPTY, p22:EMPTY, p25:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.4  p11:EMPTY, p22:EMPTY, p25:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.7  p11:EMPTY, p22:EMPTY, p25:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    91.3  p11:EMPTY, p22:EMPTY, p25:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  24 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C022   stratum D5   order 24   attempt 1
+  REMOVE   p16 p17 p18 p21 p26
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        FAIL - WRONG      1   1.0000   181.9  p17:EMPTY, p18:EMPTY, p21:EMPTY, p26:E
+  CFG-2   BAD        PASS              0   1.0000   259.6  p16:EMPTY, p17:EMPTY, p18:EMPTY, p21:E
+  CFG-3   BAD        PASS              0   1.0000    90.6  p16:EMPTY, p17:EMPTY, p18:EMPTY, p21:E
+  CFG-4   BAD        PASS              0   1.0000    90.1  p16:EMPTY, p17:EMPTY, p18:EMPTY, p21:E
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  25 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C027   stratum O1   order 25   attempt 1
+  REMOVE   -
+  INVERT   p6
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   184.0  p6:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   0.9999   259.5  p6:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    92.0  p6:UPSIDE_DOWN
+  CFG-4   BAD        PASS              0   0.8255    89.8  p6:UPSIDE_DOWN
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  26 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C010   stratum M   order 26   attempt 1
+  REMOVE   p19
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.7  p19:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   262.4  p19:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.2  p19:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.0  p19:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  27 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C020   stratum D3   order 27   attempt 1
+  REMOVE   p3 p5 p17
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   180.3  p17:EMPTY, p3:EMPTY, p5:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   262.9  p17:EMPTY, p3:EMPTY, p5:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.5  p17:EMPTY, p3:EMPTY, p5:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.5  p17:EMPTY, p3:EMPTY, p5:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  28 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C032   stratum C   order 28   attempt 1
+  REMOVE   p7 p14
+  INVERT   p5
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.0  p14:EMPTY, p5:UPSIDE_DOWN, p7:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.3  p14:EMPTY, p5:UPSIDE_DOWN, p7:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    88.8  p14:EMPTY, p5:UPSIDE_DOWN, p7:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    89.9  p14:EMPTY, p5:UPSIDE_DOWN, p7:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  29 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C024   stratum O1   order 29   attempt 1
+  REMOVE   -
+  INVERT   p1
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   180.8  p1:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   1.0000   261.0  p1:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    91.8  p1:UPSIDE_DOWN
+  CFG-4   BAD        PASS              0   1.0000    91.1  p1:UPSIDE_DOWN
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  30 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C014   stratum D2   order 30   attempt 1
+  REMOVE   p20 p23
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   184.2  p20:EMPTY, p23:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   260.9  p20:EMPTY, p23:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    91.2  p20:EMPTY, p23:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    91.7  p20:EMPTY, p23:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  31 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C036   stratum C   order 31   attempt 1
+  REMOVE   p2 p6
+  INVERT   p1
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   182.7  p1:UPSIDE_DOWN, p2:EMPTY, p6:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.0  p1:UPSIDE_DOWN, p2:EMPTY, p6:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    91.3  p1:UPSIDE_DOWN, p2:EMPTY, p6:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.2  p1:UPSIDE_DOWN, p2:EMPTY, p6:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  32 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C040   stratum RT   order 32   attempt 1
+  REMOVE   p2 p14
+  INVERT   -
+  SCENE    kit rotated counter-clockwise by roughly 20-30 degrees, by eye, not measured; camera unmoved
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.9  p14:EMPTY, p2:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.6  p14:EMPTY, p2:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.8  p14:EMPTY, p2:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    92.8  p14:EMPTY, p2:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  33 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C017   stratum D2   order 33   attempt 1
+  REMOVE   p2 p18
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   181.0  p18:EMPTY, p2:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   260.6  p18:EMPTY, p2:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.6  p18:EMPTY, p2:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.5  p18:EMPTY, p2:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  34 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C007   stratum M   order 34   attempt 1
+  REMOVE   p11
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   184.0  p11:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   260.4  p11:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.6  p11:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.0  p11:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  35 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C042   stratum U   order 35   attempt 1
+  REMOVE   -
+  INVERT   -
+  SCENE    p2 seated ambiguously: half-seated, offset across the slot edge, or a foreign object
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   1.0000   183.6  -
+  CFG-2   GOOD       PASS              0   1.0000   261.3  -
+  CFG-3   GOOD       PASS              0   1.0000    92.6  -
+  CFG-4   GOOD       PASS              0   1.0000    90.1  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  36 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C035   stratum C   order 36   attempt 1
+  REMOVE   p8 p9 p10
+  INVERT   p5 p6
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   181.1  p10:EMPTY, p5:UPSIDE_DOWN, p6:UPSIDE_D
+  CFG-2   BAD        PASS              0   1.0000   263.2  p10:EMPTY, p5:UPSIDE_DOWN, p6:UPSIDE_D
+  CFG-3   BAD        PASS              0   1.0000    89.2  p10:EMPTY, p5:UPSIDE_DOWN, p6:UPSIDE_D
+  CFG-4   BAD        PASS              0   0.9941    90.3  p10:EMPTY, p5:UPSIDE_DOWN, p6:UPSIDE_D
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  37 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C008   stratum M   order 37   attempt 1
+  REMOVE   p12
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   181.6  p12:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   264.9  p12:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.7  p12:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    93.0  p12:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  38 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C034   stratum C   order 38   attempt 1
+  REMOVE   p1 p5
+  INVERT   p2 p3
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.0  p1:EMPTY, p2:UPSIDE_DOWN, p3:UPSIDE_DO
+  CFG-2   BAD        PASS              0   1.0000   260.1  p1:EMPTY, p2:UPSIDE_DOWN, p3:UPSIDE_DO
+  CFG-3   BAD        PASS              0   1.0000    89.6  p1:EMPTY, p2:UPSIDE_DOWN, p3:UPSIDE_DO
+  CFG-4   BAD        PASS              0   0.9996    89.4  p1:EMPTY, p2:UPSIDE_DOWN, p3:UPSIDE_DO
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  39 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C038   stratum RT   order 39   attempt 1
+  REMOVE   p26
+  INVERT   -
+  SCENE    kit rotated clockwise by roughly 20-30 degrees, by eye, not measured; camera unmoved
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   183.1  p26:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   259.0  p26:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    90.3  p26:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.4  p26:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  40 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C039   stratum RT   order 40   attempt 1
+  REMOVE   p10 p22
+  INVERT   -
+  SCENE    kit rotated counter-clockwise by roughly 20-30 degrees, by eye, not measured; camera unmoved
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   184.5  p10:EMPTY, p22:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   261.2  p10:EMPTY, p22:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.7  p10:EMPTY, p22:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    90.6  p10:EMPTY, p22:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  41 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C006   stratum M   order 41   attempt 1
+  REMOVE   p7
+  INVERT   -
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   182.2  p7:EMPTY
+  CFG-2   BAD        PASS              0   1.0000   262.5  p7:EMPTY
+  CFG-3   BAD        PASS              0   1.0000    89.5  p7:EMPTY
+  CFG-4   BAD        PASS              0   1.0000    92.5  p7:EMPTY
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  42 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C025   stratum O1   order 42   attempt 1
+  REMOVE   -
+  INVERT   p3
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   BAD        PASS              0   1.0000   186.1  p3:UPSIDE_DOWN
+  CFG-2   BAD        PASS              0   1.0000   260.6  p3:UPSIDE_DOWN
+  CFG-3   BAD        PASS              0   1.0000    90.3  p3:UPSIDE_DOWN
+  CFG-4   BAD        PASS              0   1.0000    90.5  p3:UPSIDE_DOWN
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+########  43 of 43 remaining  ########
+
+--------------------------------------------------------------------
+  CASE C041   stratum U   order 43   attempt 1
+  REMOVE   -
+  INVERT   -
+  SCENE    p4 seated ambiguously: half-seated, offset across the slot edge, or a foreign object
+  LIGHTING lab_normal
+--------------------------------------------------------------------
+  stage the kit, verify by eye, then press ENTER to inspect... 
+  config  verdict    outcome        errs   margin      ms  faults
+  CFG-1   GOOD       PASS              0   1.0000   184.5  -
+  CFG-2   GOOD       PASS              0   1.0000   260.9  -
+  CFG-3   GOOD       PASS              0   1.0000    91.2  -
+  CFG-4   GOOD       PASS              0   1.0000    89.9  -
+
+  [A]ccept   [V]oid and redo   [S]kip   [Q]uit : 
+
+ALL CASES COMPLETE.
+
+results  -> uat_results_run3.csv
+frames   -> frames_run3/

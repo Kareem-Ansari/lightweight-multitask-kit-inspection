@@ -1,0 +1,5 @@
+model,architecture,slot_acc,exact_acc,params,size_mb
+VGG16 (two-phase transfer),VGG16 conv base > GAP > 256 > 128 > 1,100.0,100.0,14881089,59.524
+Custom baseline CNN,CNN: 16>32>64>128 > DNN: 64 > 1,100.0,100.0,107233,0.429
+ES(1+1) selected,CNN: 13>6>12>104 > DNN: 12 > 1,100.0,100.0,15297,0.061188
+ES(1+1) minimal,CNN: 48>6>12>25 > DNN: 12 > 1,99.85,99.1,8116,0.032

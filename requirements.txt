@@ -1,0 +1,18 @@
+# Training and analysis (Google Colab, GPU runtime)
+tensorflow==2.21.0
+keras==3.13.2
+keras-tuner==1.4.8
+numpy
+pandas
+scikit-learn
+matplotlib
+opencv-python
+ai-edge-litert
+
+# Training-time compression (notebooks/03_training_time_compression.ipynb only)
+tf-keras
+tensorflow-model-optimization
+
+# Raspberry Pi 5 (inference only)
+# ai-edge-litert==2.2.0
+# opencv-python==4.10.*

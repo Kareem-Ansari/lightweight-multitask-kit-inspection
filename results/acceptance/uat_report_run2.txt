@@ -1,0 +1,124 @@
+============================================================================
+UAT RESULTS
+============================================================================
+  case list sha   12daa0200cc7eb2b
+  accepted rows   172
+  voided rows     4
+  skipped rows    0
+  control rows    8
+  configurations  CFG-1, CFG-2, CFG-3, CFG-4
+  cases accepted  43
+  sessions        ['1', '2']
+
+----------------------------------------------------------------------------
+OUTCOMES BY CONFIGURATION
+----------------------------------------------------------------------------
+config    cases   PASS  WRONG   NONE  UNCERT   slot acc  95% bound
+CFG-1        40     39      1      0       0   99.9038%         --
+CFG-2        40     39      1      0       0   99.9038%         --
+CFG-3        40     40      0      0       0  100.0000%       7.5%
+CFG-4        40     40      0      0       0  100.0000%       7.5%
+
+  "95% bound" is the rule-of-three upper bound on the per-case failure
+  rate given zero observed failures. It is blank where a failure occurred.
+
+----------------------------------------------------------------------------
+ACCEPTANCE CRITERIA
+----------------------------------------------------------------------------
+A1/A2  CFG-1 zero failures in the correctness families
+       FAIL   1 failures in 40 cases
+A3     CFG-2 at most 2 failures
+       PASS   1 failures in 40 cases
+A3     CFG-3 at most 2 failures
+       PASS   0 failures in 40 cases
+A3     CFG-4 at most 2 failures
+       PASS   0 failures in 40 cases
+A5     no FAIL - NO RESULT on any correctness case
+       PASS   0 occurrences
+A7     WITHDRAWN -- family U is outside the specified scope
+       12 rows excluded from scoring; see the U section
+A9     configurations agree on verdict AND reported fault set
+       FAIL   2 cases where configurations differ
+         C033: CFG-1=BAD  CFG-2=BAD  CFG-3=BAD  CFG-4=BAD
+            CFG-2 reported p12:EMPTY p16:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+            CFG-3 reported p12:EMPTY p16:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+            CFG-4 reported p12:EMPTY p16:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+         C040: CFG-1=BAD  CFG-2=BAD  CFG-3=BAD  CFG-4=BAD
+            CFG-2 reported p10:EMPTY
+
+----------------------------------------------------------------------------
+BY FAMILY  (failures / cases)
+----------------------------------------------------------------------------
+family          CFG-1        CFG-2        CFG-3        CFG-4
+C            1 / 6        0 / 6        0 / 6        0 / 6   
+D2           0 / 5        0 / 5        0 / 5        0 / 5   
+D3           0 / 3        0 / 3        0 / 3        0 / 3   
+D5           0 / 2        0 / 2        0 / 2        0 / 2   
+M            0 / 10       0 / 10       0 / 10       0 / 10  
+N            0 / 3        0 / 3        0 / 3        0 / 3   
+O1           0 / 6        0 / 6        0 / 6        0 / 6   
+O2           0 / 2        0 / 2        0 / 2        0 / 2   
+RT           0 / 3        1 / 3        0 / 3        0 / 3   
+U            0 / 3        0 / 3        0 / 3        0 / 3   
+
+----------------------------------------------------------------------------
+CONFIDENCE MARGIN  (probability assigned to the correct answer, Group 1)
+----------------------------------------------------------------------------
+  Correctness families only. An ambiguous staging has no correct
+  answer, so its margin means nothing -- and in run 1 three such
+  cases dominated this entire table.
+config        n        min       mean   below 0.9
+CFG-1        40     1.0000     1.0000           0
+CFG-2        40     0.9999     1.0000           0
+CFG-3        40     1.0000     1.0000           0
+CFG-4        40     0.9151     0.9978           0
+
+  The minimum margin is the most informative robustness statistic here:
+  configurations can be identical on accuracy and far apart on margin.
+
+----------------------------------------------------------------------------
+FAMILY U  (excluded from scoring -- observation only)
+----------------------------------------------------------------------------
+  C041    CFG-1   verdict GOOD   margin 0.999956  faults -
+  C041    CFG-2   verdict GOOD   margin 1.000000  faults -
+  C041    CFG-3   verdict GOOD   margin 1.000000  faults -
+  C041    CFG-4   verdict GOOD   margin 1.000000  faults -
+  C042    CFG-1   verdict GOOD   margin 1.000000  faults -
+  C042    CFG-2   verdict GOOD   margin 0.999941  faults -
+  C042    CFG-3   verdict GOOD   margin 1.000000  faults -
+  C042    CFG-4   verdict GOOD   margin 1.000000  faults -
+  C043    CFG-1   verdict GOOD   margin 0.999876  faults -
+  C043    CFG-2   verdict GOOD   margin 1.000000  faults -
+  C043    CFG-3   verdict GOOD   margin 1.000000  faults -
+  C043    CFG-4   verdict GOOD   margin 1.000000  faults -
+
+----------------------------------------------------------------------------
+LATENCY  (ms, live inspections)
+----------------------------------------------------------------------------
+config          t_seg       t_prep      t_infer      t_total   per second
+CFG-1            39.5          3.4        138.4        181.2          5.5
+CFG-2            27.3          2.4        230.6        260.3          3.8
+CFG-3            27.4          2.4         59.9         89.7         11.1
+CFG-4            27.3          2.4         59.7         89.4         11.2
+
+----------------------------------------------------------------------------
+VOIDED ATTEMPTS
+----------------------------------------------------------------------------
+  C026     attempt 1  verdict seen: yes  session ended before accepting
+
+  voided before seeing the verdict: 0
+  voided after  seeing the verdict: 1
+  Voids made after the verdict was visible must each be justified
+  individually in the report.
+
+----------------------------------------------------------------------------
+EVERY NON-PASS OUTCOME
+----------------------------------------------------------------------------
+  C040     CFG-2   RT  FAIL - WRONG   errs  1  margin 1.000000
+           staged  missing[p10 p22] inverted[-]
+           report  p10:EMPTY
+           frame   frames_run2/C040_CFG-2_a1.png
+  C033     CFG-1   C   FAIL - WRONG   errs  1  margin 1.000000
+           staged  missing[p12 p16 p22] inverted[p3]
+           report  p12:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+           frame   frames_run2/C033_CFG-1_a1.png

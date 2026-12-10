@@ -1,0 +1,68 @@
+============================================================================
+RUN COMPARISON
+============================================================================
+  uat_results.csv              run 1    sha 12daa0200cc7eb2b    43 accepted  0 skipped  2 voided
+  uat_results_run2.csv         run 2    sha 12daa0200cc7eb2b    43 accepted  0 skipped  1 voided
+  uat_results_run3.csv         run 3    sha 9ea94972c326f2aa    43 accepted  0 skipped  0 voided
+
+----------------------------------------------------------------------------
+FAILURES BY RUN AND CONFIGURATION  (correctness families only)
+----------------------------------------------------------------------------
+config            run 1          run 2          run 3           pooled
+CFG-1        2 / 40         1 / 40         1 / 40          4 / 120    
+CFG-2        0 / 40         1 / 40         0 / 40          1 / 120    
+CFG-3        0 / 40         0 / 40         0 / 40          0 / 120    
+CFG-4        0 / 40         0 / 40         1 / 40          1 / 120    
+
+config    pooled cases  failures    95% upper bound on failure rate
+CFG-1              120         4       n/a -- 4 failure(s) observed
+CFG-2              120         1       n/a -- 1 failure(s) observed
+CFG-3              120         0 2.5%  (rule of three, zero failures)
+CFG-4              120         1       n/a -- 1 failure(s) observed
+
+----------------------------------------------------------------------------
+REPEATABILITY  (only runs sharing a case list)
+----------------------------------------------------------------------------
+
+  case list 12daa0200cc7eb2b  --  runs 1, 2
+    2 case/config combinations changed between runs:
+      C008    CFG-1  
+          run 1: GOOD   (no faults)
+          run 2: BAD    p16:EMPTY
+      C040    CFG-2  
+          run 1: BAD    p10:EMPTY p22:EMPTY
+          run 2: BAD    p10:EMPTY
+
+    A flip is the system giving two different answers to the
+    same staged configuration. Each one needs explaining.
+
+----------------------------------------------------------------------------
+SLOT-LEVEL ERRORS, POOLED OVER EVERY RUN
+----------------------------------------------------------------------------
+slot    times staged empty    CFG-1    CFG-2    CFG-3    CFG-4
+p16                      6        4        0        0        0
+p2                       7        0        0        0        1
+p22                      9        0        1        0        0
+
+  A slot that errs repeatedly under one configuration and never
+  under the others is a model-specific blind spot, not noise.
+
+----------------------------------------------------------------------------
+CONFIDENCE MARGIN, POOLED  (correctness families only)
+----------------------------------------------------------------------------
+config       n       min      mean  below 0.9
+CFG-1      120    0.9999    1.0000          0
+CFG-2      120    0.9985    1.0000          0
+CFG-3      120    1.0000    1.0000          0
+CFG-4      120    0.0513    0.9872          3
+
+----------------------------------------------------------------------------
+INFERENCE TIME, POOLED  (ms)
+----------------------------------------------------------------------------
+  Inference only. Camera acquisition and segmentation are not
+  comparable across runs and are excluded.
+config       n      mean    median       p95
+CFG-1      120     138.9     138.3     143.3
+CFG-2      120     231.7     230.5     238.7
+CFG-3      120      60.6      60.1      64.5
+CFG-4      120      60.5      60.1      64.1

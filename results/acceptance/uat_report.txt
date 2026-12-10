@@ -1,0 +1,124 @@
+============================================================================
+UAT RESULTS
+============================================================================
+  case list sha   12daa0200cc7eb2b
+  accepted rows   172
+  voided rows     8
+  skipped rows    0
+  control rows    12
+  configurations  CFG-1, CFG-2, CFG-3, CFG-4
+  cases accepted  43
+  sessions        ['1', '2']
+
+----------------------------------------------------------------------------
+OUTCOMES BY CONFIGURATION
+----------------------------------------------------------------------------
+config    cases   PASS  WRONG   NONE  UNCERT   slot acc  95% bound
+CFG-1        40     38      2      0       0   99.8077%         --
+CFG-2        40     40      0      0       0  100.0000%       7.5%
+CFG-3        40     40      0      0       0  100.0000%       7.5%
+CFG-4        40     40      0      0       0  100.0000%       7.5%
+
+  "95% bound" is the rule-of-three upper bound on the per-case failure
+  rate given zero observed failures. It is blank where a failure occurred.
+
+----------------------------------------------------------------------------
+ACCEPTANCE CRITERIA
+----------------------------------------------------------------------------
+A1/A2  CFG-1 zero failures in the correctness families
+       FAIL   2 failures in 40 cases
+A3     CFG-2 at most 2 failures
+       PASS   0 failures in 40 cases
+A3     CFG-3 at most 2 failures
+       PASS   0 failures in 40 cases
+A3     CFG-4 at most 2 failures
+       PASS   0 failures in 40 cases
+A5     no FAIL - NO RESULT on any correctness case
+       PASS   0 occurrences
+A7     family U returns UNCERTAIN / BAD, never GOOD
+       FAIL   9 of 12 returned GOOD
+A9     configurations agree on verdict AND reported fault set
+       FAIL   3 cases where configurations differ
+         C008: CFG-1=GOOD  CFG-2=BAD  CFG-3=BAD  CFG-4=BAD
+            CFG-2 reported p16:EMPTY
+            CFG-3 reported p16:EMPTY
+            CFG-4 reported p16:EMPTY
+         C033: CFG-1=BAD  CFG-2=BAD  CFG-3=BAD  CFG-4=BAD
+            CFG-2 reported p12:EMPTY p16:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+            CFG-3 reported p12:EMPTY p16:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+            CFG-4 reported p12:EMPTY p16:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+         C043: CFG-1=BAD  CFG-2=GOOD  CFG-3=BAD  CFG-4=BAD
+            CFG-2 reported (none)
+            CFG-3 reported p4:UPSIDE_DOWN
+            CFG-4 reported p4:UPSIDE_DOWN
+
+----------------------------------------------------------------------------
+BY FAMILY  (failures / cases)
+----------------------------------------------------------------------------
+family          CFG-1        CFG-2        CFG-3        CFG-4
+C            1 / 6        0 / 6        0 / 6        0 / 6   
+D2           0 / 5        0 / 5        0 / 5        0 / 5   
+D3           0 / 3        0 / 3        0 / 3        0 / 3   
+D5           0 / 2        0 / 2        0 / 2        0 / 2   
+M            1 / 10       0 / 10       0 / 10       0 / 10  
+N            0 / 3        0 / 3        0 / 3        0 / 3   
+O1           0 / 6        0 / 6        0 / 6        0 / 6   
+O2           0 / 2        0 / 2        0 / 2        0 / 2   
+RT           0 / 3        0 / 3        0 / 3        0 / 3   
+U            0 / 3        0 / 3        1 / 3        1 / 3   
+
+----------------------------------------------------------------------------
+CONFIDENCE MARGIN  (probability assigned to the correct answer, Group 1)
+----------------------------------------------------------------------------
+config        n        min       mean   below 0.9
+CFG-1        43     0.0004     0.9767           1
+CFG-2        43     0.9659     0.9992           0
+CFG-3        43     0.0001     0.9767           1
+CFG-4        43     0.0048     0.9707           2
+
+  The minimum margin is the most informative robustness statistic here:
+  configurations can be identical on accuracy and far apart on margin.
+
+----------------------------------------------------------------------------
+LATENCY  (ms, live inspections)
+----------------------------------------------------------------------------
+config          t_seg       t_prep      t_infer      t_total   per second
+CFG-1           367.4          3.4        140.2        510.9          2.0
+CFG-2           436.3          2.4        234.0        672.7          1.5
+CFG-3           402.3          2.4         61.9        466.6          2.1
+CFG-4           480.6          2.4         61.9        544.9          1.8
+
+----------------------------------------------------------------------------
+VOIDED ATTEMPTS
+----------------------------------------------------------------------------
+  C040     attempt 1  verdict seen: yes  kit staged incorrectly (operator error)
+  CONTROL  attempt 1  verdict seen: yes  software or hardware fault
+
+  voided before seeing the verdict: 0
+  voided after  seeing the verdict: 2
+  Voids made after the verdict was visible must each be justified
+  individually in the report.
+
+----------------------------------------------------------------------------
+EVERY NON-PASS OUTCOME
+----------------------------------------------------------------------------
+  C043     CFG-1   U   UNCERTAIN      errs  1  margin 0.000360
+           staged  missing[-] inverted[-]
+           report  p4:UNCERTAIN
+           frame   frames/C043_CFG-1_a1.png
+  C043     CFG-3   U   FAIL - WRONG   errs  1  margin 0.000070
+           staged  missing[-] inverted[-]
+           report  p4:UPSIDE_DOWN
+           frame   frames/C043_CFG-3_a1.png
+  C043     CFG-4   U   FAIL - WRONG   errs  1  margin 0.004829
+           staged  missing[-] inverted[-]
+           report  p4:UPSIDE_DOWN
+           frame   frames/C043_CFG-4_a1.png
+  C008     CFG-1   M   FAIL - WRONG   errs  1  margin 1.000000
+           staged  missing[p16] inverted[-]
+           report  (none)
+           frame   frames/C008_CFG-1_a1.png
+  C033     CFG-1   C   FAIL - WRONG   errs  1  margin 1.000000
+           staged  missing[p12 p16 p22] inverted[p3]
+           report  p12:EMPTY p22:EMPTY p3:UPSIDE_DOWN
+           frame   frames/C033_CFG-1_a1.png
