@@ -7,7 +7,7 @@ In these files the four models carry their working names. `CFG-1` or `kit_mt` is
 `CFG-2` or `best` is Hyper-Sep, `CFG-3` or `bayesian_28k` is Bayes-Std, and `CFG-4` or `small`
 is Search-Min.
 
-## `acceptance/` — physical acceptance testing on the Raspberry Pi
+## `acceptance/`: physical acceptance testing on the Raspberry Pi
 
 | File | Content |
 |---|---|
@@ -18,7 +18,7 @@ is Search-Min.
 
 The case lists these runs executed are `pi/uat_cases.csv` and `pi/uat_cases_run3.csv`.
 
-## `replay/` — saved frames replayed through each model
+## `replay/`: saved frames replayed through each model
 
 | File | Content |
 |---|---|
@@ -32,14 +32,14 @@ The case lists these runs executed are `pi/uat_cases.csv` and `pi/uat_cases_run3
 |---|---|
 | `bench_rr.json` | Round-robin latency measurement of all models on one saved frame, with CPU temperatures, written by `pi/bench_rr.py` |
 
-## `search/` — hyperparameter search
+## `search/`: hyperparameter search
 
 | File | Content |
 |---|---|
 | `kt_redo_trials.csv` | Replication of the three search strategies with independent seeds (11, 23, 37): one row per trial |
 | `kt_thresh_trials.csv` | Random search against Bayesian optimization at 30 trials each, for the initialization-threshold experiment |
 
-## `pi_logs/` — inspection logs from development
+## `pi_logs/`: inspection logs from development
 
 One row per live inspection on the device: verdict, reported faults and stage times.
 

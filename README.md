@@ -53,6 +53,8 @@ notebooks/
     v2_top_row_pretrained_vgg16.ipynb    Second version: six top-row slots, pretrained VGG16
                                          (pipeline, training, evaluation, live demo)
     v3_orientation_single_task.ipynb     Third version: single-task orientation network
+data/                                    Collection plans and label files of the two photograph
+                                         collections (no photographs)
 pi/                                      Programs that run on the Raspberry Pi: inspection,
                                          latency measurement, the acceptance-test case
                                          generator, the test runner and the replay program
@@ -65,7 +67,7 @@ results/
   earlier_experiments/                   An earlier evolution-strategy width search
 ```
 
-`pi/README.md` and `results/README.md` describe every file in those folders.
+`data/README.md`, `pi/README.md` and `results/README.md` describe every file in those folders.
 
 The first cell of `01_main_pipeline.ipynb` maps each part of the notebook to the thesis section
 it supports and lists the working names the code uses for the four models.
@@ -88,10 +90,10 @@ without outputs.
 
 ## What is not in this repository
 
-- **The dataset and every photograph of the kits.** The kits were supplied by an industry
+- **The photographs of the kits.** The kits were supplied by an industry
   partner for the purposes of the thesis only, under a non-disclosure agreement. This covers the
   raw photographs, the cached slot arrays (`.npy`, `.npz`) and the frames captured during
-  acceptance testing.
+  acceptance testing. The label files that describe the photographs are in `data/`.
 - **The thesis document**, because it contains photographs of the kits.
 - **The trained model files.**
 
@@ -101,6 +103,6 @@ the kits, must be requested from the company that supplied them.
 
 ## Citation
 
-Abdul Kareem Ansari, "Hyperparameter and Compression Optimization to Find Lightweight Multi-Task Models
+A. K. Ansari, "Hyperparameter and Compression Optimization to Find Lightweight Multi-Task Models
 with a Classical Computer Vision Front End for Edge AI Defect Detection in Industrial Kit
 Assemblies," M.S. thesis, Lawrence Technological University, Southfield, MI, USA, 2026.
